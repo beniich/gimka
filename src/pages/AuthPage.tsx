@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -16,10 +16,27 @@ export default function AuthPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Will be connected to Supabase auth
+    setLoading(true);
+
+    // Simulation d'appel API
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
     console.log({ email, password, name, isSignup });
+    setLoading(false);
+    navigate("/dashboard");
+  };
+
+  const handleGoogleLogin = async () => {
+    setLoading(true);
+    // Simulation Google Auth
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setLoading(false);
+    navigate("/dashboard");
   };
 
   return (
@@ -118,9 +135,9 @@ export default function AuthPage() {
                   </div>
                 )}
 
-                <Button type="submit" variant="hero" className="w-full" size="lg">
-                  {isSignup ? "Créer mon compte" : "Se connecter"}
-                  <ArrowRight size={18} />
+                <Button type="submit" variant="hero" className="w-full" size="lg" disabled={loading}>
+                  {loading ? "Chargement..." : (isSignup ? "Créer mon compte" : "Se connecter")}
+                  {!loading && <ArrowRight size={18} />}
                 </Button>
 
                 <div className="relative my-6">
@@ -135,7 +152,7 @@ export default function AuthPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <Button variant="outline" type="button">
+                  <Button variant="outline" type="button" onClick={handleGoogleLogin} disabled={loading}>
                     <svg className="w-5 h-5" viewBox="0 0 24 24">
                       <path
                         fill="currentColor"

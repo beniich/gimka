@@ -14,8 +14,10 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        display: ["Outfit", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", '"Source Sans Pro"', "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", '"Source Serif Pro"', "serif"],
+        mono: ["var(--font-mono)", '"Source Code Pro"', "monospace"],
+        display: ["var(--font-serif)", '"Source Serif Pro"', "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
