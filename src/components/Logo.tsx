@@ -13,8 +13,11 @@ const sizeMap = {
   lg: { icon: 36, text: "text-2xl" },
 };
 
+import { useApp } from "@/contexts/AppContext";
+
 export function Logo({ className, showText = true, size = "md" }: LogoProps) {
   const { icon, text } = sizeMap[size];
+  const { settings } = useApp(); // Access global settings
 
   return (
     <div className={cn("flex items-center gap-2", className)}>
@@ -26,9 +29,8 @@ export function Logo({ className, showText = true, size = "md" }: LogoProps) {
       </div>
       {showText && (
         <span className={cn("font-display font-bold tracking-tight", text)}>
-          <span className="text-foreground">Gym</span>
-          <span className="gradient-text">Flow</span>
-          <span className="text-muted-foreground font-medium ml-1">Pro</span>
+          {/* Affiche le nom personnalisé */}
+          <span className="gradient-text">{settings.gymName}</span>
         </span>
       )}
     </div>

@@ -58,7 +58,7 @@ export function PricingSection() {
             Tarifs simples et transparents
           </h2>
           <p className="text-lg text-muted-foreground">
-            Choisissez le plan qui correspond à vos besoins. 
+            Choisissez le plan qui correspond à vos besoins.
             Pas de frais cachés, annulez quand vous voulez.
           </p>
         </div>
@@ -101,8 +101,8 @@ export function PricingSection() {
                   className="w-full mt-6"
                   asChild
                 >
-                  <Link to="/auth?mode=signup">
-                    Commencer
+                  <Link to="/checkout">
+                    Choisir ce plan
                   </Link>
                 </Button>
               </CardContent>

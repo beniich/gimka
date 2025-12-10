@@ -17,33 +17,45 @@ import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
+import CheckoutPage from "./pages/CheckoutPage";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfService from "./pages/TermsOfService";
+import SettingsPage from "./pages/dashboard/SettingsPage";
+
+import { AppProvider } from "./contexts/AppContext";
+
 const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/auth" element={<AuthPage />} />
-            <Route path="/dashboard" element={<DashboardLayout />}>
-              <Route index element={<DashboardHome />} />
-              <Route path="members" element={<MembersPage />} />
-              <Route path="schedule" element={<SchedulePage />} />
-              <Route path="payments" element={<PaymentsPage />} />
-              <Route path="analytics" element={<AnalyticsPage />} />
-              <Route path="ai-assistant" element={<AIAssistant />} />
-              <Route path="classes" element={<SchedulePage />} />
-              <Route path="gallery" element={<MembersPage />} />
-              <Route path="settings" element={<AnalyticsPage />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </HelmetProvider>
+  <AppProvider>
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<TermsOfService />} />
+              <Route path="/dashboard" element={<DashboardLayout />}>
+                <Route index element={<DashboardHome />} />
+                <Route path="members" element={<MembersPage />} />
+                <Route path="schedule" element={<SchedulePage />} />
+                <Route path="payments" element={<PaymentsPage />} />
+                <Route path="analytics" element={<AnalyticsPage />} />
+                <Route path="ai-assistant" element={<AIAssistant />} />
+                <Route path="classes" element={<SchedulePage />} />
+                <Route path="gallery" element={<MembersPage />} />
+                <Route path="settings" element={<SettingsPage />} />
+              </Route>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
+  </AppProvider>
 );
 
 export default App;

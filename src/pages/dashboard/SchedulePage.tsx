@@ -6,29 +6,37 @@ import { Helmet } from "react-helmet-async";
 const timeSlots = ["06:00", "07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"];
 const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
-const classes = [
-  { day: 0, start: 7, duration: 1, name: "Yoga Flow", color: "bg-primary/80" },
-  { day: 0, start: 18, duration: 1, name: "CrossFit", color: "bg-accent/80" },
-  { day: 1, start: 9, duration: 1, name: "Pilates", color: "bg-info/80" },
-  { day: 1, start: 17, duration: 1.5, name: "Boxing", color: "bg-warning/80" },
-  { day: 2, start: 8, duration: 1, name: "Yoga Flow", color: "bg-primary/80" },
-  { day: 2, start: 19, duration: 1, name: "HIIT", color: "bg-destructive/80" },
-  { day: 3, start: 10, duration: 1, name: "Spinning", color: "bg-accent/80" },
-  { day: 3, start: 18, duration: 1, name: "CrossFit", color: "bg-accent/80" },
-  { day: 4, start: 7, duration: 1, name: "Yoga Flow", color: "bg-primary/80" },
-  { day: 4, start: 16, duration: 2, name: "Musculation", color: "bg-success/80" },
-  { day: 5, start: 9, duration: 1.5, name: "Zumba", color: "bg-warning/80" },
-  { day: 6, start: 10, duration: 1, name: "Yoga", color: "bg-primary/80" },
-];
+import { useState } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+import { useApp } from "@/contexts/AppContext";
 
 export default function SchedulePage() {
+  const { classes, addClass } = useApp();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newClass, setNewClass] = useState({ name: "", day: "0", start: "9", duration: "1" });
+
+  const handleAddClass = () => {
+    addClass({
+      ...newClass,
+      day: parseInt(newClass.day),
+      start: parseInt(newClass.start),
+      duration: parseFloat(newClass.duration),
+      color: "bg-primary/80"
+    });
+    setIsDialogOpen(false);
+    setNewClass({ name: "", day: "0", start: "9", duration: "1" });
+  };
+
   return (
     <>
       <Helmet>
         <title>Planning - GymFlow Pro</title>
       </Helmet>
       <div className="space-y-6">
-        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl sm:text-3xl font-display font-bold">
@@ -38,10 +46,46 @@ export default function SchedulePage() {
               Gérez les cours et réservations de votre salle
             </p>
           </div>
-          <Button variant="hero">
-            <Plus size={18} />
-            Ajouter une classe
-          </Button>
+
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="hero">
+                <Plus size={18} />
+                Ajouter une classe
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Ajouter une classe</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <Label>Nom du cours</Label>
+                  <Input value={newClass.name} onChange={(e) => setNewClass({ ...newClass, name: e.target.value })} placeholder="Ex: Yoga" />
+                </div>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="grid gap-2">
+                    <Label>Jour</Label>
+                    <Select onValueChange={(v) => setNewClass({ ...newClass, day: v })}>
+                      <SelectTrigger><SelectValue placeholder="Jour" /></SelectTrigger>
+                      <SelectContent>
+                        {days.map((d, i) => <SelectItem key={i} value={i.toString()}>{d}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Heure (6-20)</Label>
+                    <Input type="number" min="6" max="20" value={newClass.start} onChange={(e) => setNewClass({ ...newClass, start: e.target.value })} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Durée (h)</Label>
+                    <Input type="number" step="0.5" value={newClass.duration} onChange={(e) => setNewClass({ ...newClass, duration: e.target.value })} />
+                  </div>
+                </div>
+                <Button onClick={handleAddClass}>Enregistrer</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
 
         {/* Calendar Navigation */}

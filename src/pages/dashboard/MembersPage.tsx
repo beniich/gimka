@@ -13,61 +13,23 @@ import {
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 
-const members = [
-  {
-    id: 1,
-    name: "Marie Martin",
-    email: "marie@example.com",
-    phone: "+33 6 12 34 56 78",
-    plan: "Premium",
-    status: "active",
-    joinDate: "15 Jan 2024",
-    avatar: null,
-  },
-  {
-    id: 2,
-    name: "Pierre Durand",
-    email: "pierre@example.com",
-    phone: "+33 6 98 76 54 32",
-    plan: "Basic",
-    status: "active",
-    joinDate: "22 Feb 2024",
-    avatar: null,
-  },
-  {
-    id: 3,
-    name: "Sophie Bernard",
-    email: "sophie@example.com",
-    phone: "+33 6 11 22 33 44",
-    plan: "Premium",
-    status: "active",
-    joinDate: "10 Mar 2024",
-    avatar: null,
-  },
-  {
-    id: 4,
-    name: "Lucas Petit",
-    email: "lucas@example.com",
-    phone: "+33 6 55 66 77 88",
-    plan: "Basic",
-    status: "expired",
-    joinDate: "05 Dec 2023",
-    avatar: null,
-  },
-  {
-    id: 5,
-    name: "Emma Leroy",
-    email: "emma@example.com",
-    phone: "+33 6 99 88 77 66",
-    plan: "Premium",
-    status: "active",
-    joinDate: "28 Apr 2024",
-    avatar: null,
-  },
-];
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+import { useApp } from "@/contexts/AppContext";
 
 export default function MembersPage() {
+  const { members, addMember } = useApp();
   const [searchQuery, setSearchQuery] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newMember, setNewMember] = useState({ name: "", email: "", plan: "Basic" });
+
+  const handleAddMember = () => {
+    addMember({ ...newMember, phone: "+33 6 XX XX XX XX" });
+    setIsDialogOpen(false);
+    setNewMember({ name: "", email: "", plan: "Basic" });
+  };
 
   const filteredMembers = members.filter(
     (member) =>
@@ -91,10 +53,42 @@ export default function MembersPage() {
               Gérez les membres de votre salle de sport
             </p>
           </div>
-          <Button variant="hero">
-            <Plus size={18} />
-            Ajouter un membre
-          </Button>
+
+          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+            <DialogTrigger asChild>
+              <Button variant="hero">
+                <Plus size={18} />
+                Ajouter un membre
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Nouveau Membre</DialogTitle>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid gap-2">
+                  <Label>Nom complet</Label>
+                  <Input value={newMember.name} onChange={(e) => setNewMember({ ...newMember, name: e.target.value })} placeholder="Jean Dupont" />
+                </div>
+                <div className="grid gap-2">
+                  <Label>Email</Label>
+                  <Input value={newMember.email} onChange={(e) => setNewMember({ ...newMember, email: e.target.value })} type="email" placeholder="jean@email.com" />
+                </div>
+                <div className="grid gap-2">
+                  <Label>Plan</Label>
+                  <Select onValueChange={(v) => setNewMember({ ...newMember, plan: v })} defaultValue="Basic">
+                    <SelectTrigger><SelectValue /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Basic">Basic</SelectItem>
+                      <SelectItem value="Premium">Premium</SelectItem>
+                      <SelectItem value="VIP">VIP</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button onClick={handleAddMember}>Ajouter</Button>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
 
         {/* Filters */}
@@ -131,11 +125,10 @@ export default function MembersPage() {
                     <div>
                       <h3 className="font-semibold">{member.name}</h3>
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                          member.plan === "Premium"
-                            ? "bg-primary/20 text-primary"
-                            : "bg-muted text-muted-foreground"
-                        }`}
+                        className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${member.plan === "Premium"
+                          ? "bg-primary/20 text-primary"
+                          : "bg-muted text-muted-foreground"
+                          }`}
                       >
                         {member.plan}
                       </span>
@@ -163,18 +156,16 @@ export default function MembersPage() {
 
                 <div className="mt-4 pt-4 border-t border-border flex items-center justify-between">
                   <span
-                    className={`flex items-center gap-1.5 text-sm ${
-                      member.status === "active"
-                        ? "text-success"
-                        : "text-destructive"
-                    }`}
+                    className={`flex items-center gap-1.5 text-sm ${member.status === "active"
+                      ? "text-success"
+                      : "text-destructive"
+                      }`}
                   >
                     <span
-                      className={`w-2 h-2 rounded-full ${
-                        member.status === "active"
-                          ? "bg-success"
-                          : "bg-destructive"
-                      }`}
+                      className={`w-2 h-2 rounded-full ${member.status === "active"
+                        ? "bg-success"
+                        : "bg-destructive"
+                        }`}
                     />
                     {member.status === "active" ? "Actif" : "Expiré"}
                   </span>

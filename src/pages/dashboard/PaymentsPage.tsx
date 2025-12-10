@@ -78,7 +78,30 @@ const statusConfig = {
   },
 };
 
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+import { useApp } from "@/contexts/AppContext";
+import { FileText } from "lucide-react";
+
 export default function PaymentsPage() {
+  const { transactions, addTransaction, generateInvoice } = useApp();
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [newPayment, setNewPayment] = useState({ member: "", amount: "", plan: "Premium mensuel" });
+
+  const handleCreatePayment = () => {
+    addTransaction({
+      member: newPayment.member,
+      amount: newPayment.amount,
+      plan: newPayment.plan
+    });
+    setIsDialogOpen(false);
+    setNewPayment({ member: "", amount: "", plan: "Premium mensuel" });
+  };
+
   return (
     <>
       <Helmet>
@@ -95,10 +118,48 @@ export default function PaymentsPage() {
               Suivez les transactions et gérez les abonnements
             </p>
           </div>
-          <Button variant="outline">
-            <Download size={18} />
-            Exporter CSV
-          </Button>
+          <div className="flex gap-2">
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button variant="hero">
+                  <CreditCard className="mr-2" size={18} />
+                  Effectuer un paiement
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Nouveau Paiement</DialogTitle>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid gap-2">
+                    <Label>Membre</Label>
+                    <Input value={newPayment.member} onChange={(e) => setNewPayment({ ...newPayment, member: e.target.value })} placeholder="Nom du membre" />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Montant (€)</Label>
+                    <Input type="number" value={newPayment.amount} onChange={(e) => setNewPayment({ ...newPayment, amount: e.target.value })} />
+                  </div>
+                  <div className="grid gap-2">
+                    <Label>Type</Label>
+                    <Select onValueChange={(v) => setNewPayment({ ...newPayment, plan: v })} defaultValue="Premium mensuel">
+                      <SelectTrigger><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Premium mensuel">Abonnement Premium</SelectItem>
+                        <SelectItem value="Basic mensuel">Abonnement Basic</SelectItem>
+                        <SelectItem value="Produit">Produit Boutique</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <Button onClick={handleCreatePayment}>Valider le paiement</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            <Button variant="outline">
+              <Download size={18} />
+              Exporter CSV
+            </Button>
+          </div>
         </div>
 
         {/* Stats */}
@@ -204,6 +265,11 @@ export default function PaymentsPage() {
                           </span>
                         </td>
                         <td className="p-3 text-sm text-muted-foreground">{tx.date}</td>
+                        <td className="p-3">
+                          <Button variant="ghost" size="icon" onClick={() => generateInvoice(tx.id)} title="Générer Facture">
+                            <FileText size={16} />
+                          </Button>
+                        </td>
                       </tr>
                     );
                   })}
