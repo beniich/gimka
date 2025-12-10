@@ -12,6 +12,7 @@ import MembersPage from "./pages/dashboard/MembersPage";
 import SchedulePage from "./pages/dashboard/SchedulePage";
 import PaymentsPage from "./pages/dashboard/PaymentsPage";
 import AnalyticsPage from "./pages/dashboard/AnalyticsPage";
+import AIAssistant from "./pages/dashboard/AIAssistant";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +33,7 @@ const App = () => (
               <Route path="schedule" element={<SchedulePage />} />
               <Route path="payments" element={<PaymentsPage />} />
               <Route path="analytics" element={<AnalyticsPage />} />
+              <Route path="ai-assistant" element={<AIAssistant />} />
               <Route path="classes" element={<SchedulePage />} />
               <Route path="gallery" element={<MembersPage />} />
               <Route path="settings" element={<AnalyticsPage />} />

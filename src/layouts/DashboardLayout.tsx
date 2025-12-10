@@ -17,6 +17,7 @@ import {
   LogOut,
   ChevronDown,
   Dumbbell,
+  Sparkles,
 } from "lucide-react";
 
 const sidebarLinks = [
@@ -25,6 +26,7 @@ const sidebarLinks = [
   { icon: Calendar, label: "Planning", href: "/dashboard/schedule" },
   { icon: CreditCard, label: "Paiements", href: "/dashboard/payments" },
   { icon: Dumbbell, label: "Classes", href: "/dashboard/classes" },
+  { icon: Sparkles, label: "AI Assistant", href: "/dashboard/ai-assistant" },
   { icon: Image, label: "Galerie", href: "/dashboard/gallery" },
   { icon: BarChart3, label: "Analytics", href: "/dashboard/analytics" },
   { icon: Settings, label: "Paramètres", href: "/dashboard/settings" },
